@@ -11,6 +11,7 @@ async function fetchPhrase() {
 export default function Home() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [reroll, setReroll] = useState(null);
   const sentinelRef = useRef(null);
   const loadingRef = useRef(false);
 
@@ -24,6 +25,16 @@ export default function Home() {
     } finally {
       loadingRef.current = false;
       setLoading(false);
+    }
+  }, []);
+
+  const rerollItem = useCallback(async (index) => {
+    setReroll(index);
+    try {
+      const phrase = await fetchPhrase();
+      setItems((prev) => prev.map((item, i) => (i === index ? phrase : item)));
+    } finally {
+      setReroll(null);
     }
   }, []);
 
@@ -55,6 +66,14 @@ export default function Home() {
         <section className="card" key={`${item.id}-${i}`}>
           <span className="lang">{item.lang}</span>
           <p className="text">{item.text}</p>
+          <button
+            type="button"
+            className="reroll"
+            onClick={() => rerollItem(i)}
+            disabled={reroll === i}
+          >
+            {reroll === i ? "Генерую..." : "🔀 Новий варіант"}
+          </button>
         </section>
       ))}
 

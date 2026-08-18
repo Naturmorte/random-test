@@ -66,6 +66,27 @@ body {
   margin: 0;
 }
 
+.reroll {
+  align-self: flex-start;
+  background: #262a33;
+  color: #f2f2f2;
+  border: 1px solid #333844;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.reroll:hover:not(:disabled) {
+  background: #333844;
+}
+
+.reroll:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .sentinel {
   text-align: center;
   color: #6b7078;
